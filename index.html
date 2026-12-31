@@ -23,7 +23,8 @@ label{display:block;font-weight:600;margin-top:10px}
 <img src="logo.png" alt="लैब का लोगो" onerror="this.hidden=true">
 <h1 id="lab"></h1>
 
-<section id="list"><h2>हमारे टेस्ट</h2></section>
+<p>घर से सैंपल लेने की सुविधा उपलब्ध है।</p>
+<section id="list"><h2>हमारे पैकेज</h2></section>
 
 <section id="book" class="card" hidden>
 <h2 id="chosen" tabindex="-1"></h2>
@@ -52,16 +53,18 @@ label{display:block;font-weight:600;margin-top:10px}
 <script>
 // ===== सिर्फ़ यहाँ अपनी जानकारी बदलें =====
 const CONFIG = {
-  labName: "आपकी लैब का नाम, जयपुर",
-  phone: "91XXXXXXXXXX",
-  address: "क्लिनिक का पूरा पता यहाँ लिखें",
-  mapLink: ""   // Google Maps से Share करके लिंक डालें
+  labName: "Divine Diagnostic Centre",
+  phone: "917231896642",
+  address: "Plot No. 50, Kedar Nagar, 80 Feet Road, Near Laxmi Sweets, Jagatpura, Jaipur-302017",
+  mapLink: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Plot No. 50, Kedar Nagar, 80 Feet Road, Jagatpura, Jaipur 302017")
 };
-const TESTS = [   // [टेस्ट का नाम, कीमत]
-  ["CBC", ""],
-  ["Blood Sugar", ""],
-  ["Lipid Profile", ""],
-  ["Thyroid Profile", ""]
+const A = "CBC, Sugar (Fasting), Thyroid Profile, Lipid Profile, LFT, KFT with Electrolytes";
+const C = A + ", Iron Studies (Iron + TIBC), HbA1c, Vitamin B12, Vitamin D3, Folic Acid";
+const TESTS = [   // [नाम, कीमत, पुरानी कीमत, टेस्ट]
+  ["Wellness A Package", "999", "2000", A + ", Iron TIBC"],
+  ["Wellness B Package", "1499", "3000", A + ", Iron Studies (Iron + TIBC), HbA1c"],
+  ["Wellness C Package", "1999", "4000", C],
+  ["Wellness D Package", "2999", "6000", C + ", Lipoprotein (A), hsCRP, Amylase, Lipase, CRP, LDH, Urine Complete Analysis, Fructosamine"]
 ];
 // =========================================
 
@@ -77,11 +80,15 @@ $("call").hidden = !ready;
 const now = new Date();
 $("d").min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
-for (const [name, price] of TESTS) {
+for (const [name, price, old, tests] of TESTS) {
   const card = document.createElement("div");
   card.className = "card";
   const title = document.createElement("strong");
-  title.textContent = name + (price ? " — ₹" + price : " — कीमत जल्द");
+  title.textContent = name + " — ₹" + price + " ";
+  const was = document.createElement("s");
+  was.textContent = "₹" + old;
+  const items = document.createElement("p");
+  items.textContent = tests;
   const btn = document.createElement("button");
   btn.textContent = "Book Now";
   btn.onclick = () => {
@@ -90,7 +97,7 @@ for (const [name, price] of TESTS) {
     $("book").hidden = false;
     $("chosen").focus();
   };
-  card.append(title, btn);
+  card.append(title, was, items, btn);
   $("list").append(card);
 }
 
