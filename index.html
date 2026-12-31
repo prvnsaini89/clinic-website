@@ -3,90 +3,117 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>घर से ब्लड सैंपल कलेक्शन, जयपुर</title>
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<title>ब्लड टेस्ट बुकिंग, जयपुर</title>
 <style>
-:root{--bg:#f3f7fb;--card:#fff;--ink:#14233b;--mute:#52627a;--line:#c9d6e6;--brand:#1d4ed8;--tube:#7c3aed;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1626;--card:#172238;--ink:#e8eefb;--mute:#a5b4cc;--line:#31415e;--brand:#3b6ff0;--tube:#a78bfa;color-scheme:dark}}
+:root{--bg:#f3f7fb;--card:#fff;--ink:#14233b;--line:#c9d6e6;--brand:#1d4ed8;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1626;--card:#172238;--ink:#e8eefb;--line:#31415e;--brand:#3b6ff0;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
 main{max-width:560px;margin:auto;padding:20px}
-h1{font-size:2rem;line-height:1.25;margin:12px 0}
-h2{margin:32px 0 8px}
-p{color:var(--mute);margin:6px 0}
-header{border-top:10px solid var(--tube);padding-top:8px}
-form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
-label{display:block;font-weight:600;margin-top:12px}
-input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
-button{width:100%;margin-top:18px;font:600 1.1rem Mukta,sans-serif;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:13px;cursor:pointer}
-:focus-visible{outline:3px solid var(--tube)}
-a{color:var(--ink)}
-#msg{font-weight:600;color:var(--ink)}
+img{max-width:160px;max-height:90px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+button,.btn{display:block;width:100%;margin-top:10px;font:600 1rem system-ui,sans-serif;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:12px;text-align:center;text-decoration:none;cursor:pointer}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
+label{display:block;font-weight:600;margin-top:10px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
-<header>
-<strong id="lab"></strong>
-<h1>ब्लड टेस्ट के लिए सैंपल घर से दें</h1>
-<p>समय चुनिए, हमारी टीम आपके घर आकर सैंपल लेगी। <a id="call">फ़ोन करें</a></p>
-</header>
+<img src="logo.png" alt="लैब का लोगो" onerror="this.hidden=true">
+<h1 id="lab"></h1>
 
-<h2>बुकिंग करें</h2>
-<form id="f">
-<label for="n">मरीज़ का नाम</label><input id="n" name="name" required>
-<label for="p">मोबाइल नंबर</label><input id="p" name="phone" type="tel" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10 अंक" required>
-<label for="t">टेस्ट</label>
-<select id="t" name="test"><option>CBC</option><option>Blood Sugar</option><option>Lipid Profile</option><option>LFT</option><option>KFT</option><option>Thyroid Profile</option><option>HbA1c</option><option>अन्य / डॉक्टर की पर्ची के अनुसार</option></select>
-<label for="a">पूरा पता</label><textarea id="a" name="address" rows="3" required></textarea>
-<label for="d">तारीख़</label><input id="d" name="visit_date" type="date" required>
-<label for="s">समय</label>
-<select id="s" name="slot"><option>सुबह 7–9</option><option>सुबह 9–11</option><option>सुबह 11–1</option></select>
-<button>बुकिंग भेजें</button>
+<section id="list"><h2>हमारे टेस्ट</h2></section>
+
+<section id="book" class="card" hidden>
+<h2 id="chosen" tabindex="-1"></h2>
+<button type="button" id="homeBtn">घर से सैंपल दें</button>
+<button type="button" id="clinicBtn">क्लिनिक आकर सैंपल दें</button>
+
+<div id="clinic" hidden>
+<p id="addr"></p>
+<a class="btn" id="map" target="_blank" rel="noopener">क्लिनिक की लोकेशन देखें</a>
+<a class="btn" id="call">फ़ोन करें</a>
+</div>
+
+<form id="home" hidden>
+<label for="n">नाम</label><input id="n" required>
+<label for="p">WhatsApp नंबर</label><input id="p" type="tel" pattern="[6-9][0-9]{9}" maxlength="10" required>
+<label for="d">तारीख़</label><input id="d" type="date" required>
+<label for="t">समय</label><input id="t" type="time" required>
+<label for="a">पता</label><textarea id="a" rows="3" required></textarea>
+<button type="button" id="loc">📍 मेरी अभी की लोकेशन जोड़ें</button>
+<p id="locMsg" role="status"></p>
+<button>WhatsApp पर बुकिंग भेजें</button>
 <p id="msg" role="status"></p>
 </form>
-
-<h2>आगे क्या होगा</h2>
-<p>हम फ़ोन पर बुकिंग कन्फ़र्म करेंगे और बताएँगे कि टेस्ट से पहले खाली पेट रहना है या नहीं। फिर तय समय पर सैंपल लिया जाएगा।</p>
+</section>
 </main>
 <script>
-// यहाँ अपनी जानकारी भरें
+// ===== सिर्फ़ यहाँ अपनी जानकारी बदलें =====
 const CONFIG = {
   labName: "आपकी लैब का नाम, जयपुर",
-  phone: "91XXXXXXXXXX",      // WhatsApp नंबर, 91 के साथ
-  supabaseUrl: "",            // https://xxxx.supabase.co
-  supabaseKey: ""             // सिर्फ़ anon / publishable key
+  phone: "91XXXXXXXXXX",
+  address: "क्लिनिक का पूरा पता यहाँ लिखें",
+  mapLink: ""   // Google Maps से Share करके लिंक डालें
 };
+const TESTS = [   // [टेस्ट का नाम, कीमत]
+  ["CBC", ""],
+  ["Blood Sugar", ""],
+  ["Lipid Profile", ""],
+  ["Thyroid Profile", ""]
+];
+// =========================================
 
 const $ = id => document.getElementById(id);
+const ready = /^91\d{10}$/.test(CONFIG.phone);
+let test = "", location_link = "";
 $("lab").textContent = CONFIG.labName;
+$("addr").textContent = CONFIG.address;
+$("map").href = CONFIG.mapLink;
+$("map").hidden = !CONFIG.mapLink;
 $("call").href = "tel:+" + CONFIG.phone;
+$("call").hidden = !ready;
 const now = new Date();
 $("d").min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
-$("f").addEventListener("submit", async e => {
+for (const [name, price] of TESTS) {
+  const card = document.createElement("div");
+  card.className = "card";
+  const title = document.createElement("strong");
+  title.textContent = name + (price ? " — ₹" + price : " — कीमत जल्द");
+  const btn = document.createElement("button");
+  btn.textContent = "Book Now";
+  btn.onclick = () => {
+    test = name;
+    $("chosen").textContent = name + " बुक करें";
+    $("book").hidden = false;
+    $("chosen").focus();
+  };
+  card.append(title, btn);
+  $("list").append(card);
+}
+
+$("homeBtn").onclick = () => { $("home").hidden = false; $("clinic").hidden = true; };
+$("clinicBtn").onclick = () => { $("clinic").hidden = false; $("home").hidden = true; };
+
+$("loc").onclick = () => {
+  const fail = () => $("locMsg").textContent = "लोकेशन नहीं मिली। फ़ोन में Location चालू करें, या सिर्फ़ पता लिखें।";
+  if (!navigator.geolocation) return fail();
+  $("locMsg").textContent = "लोकेशन ढूँढ रहे हैं…";
+  navigator.geolocation.getCurrentPosition(pos => {
+    location_link = "https://maps.google.com/?q=" + pos.coords.latitude + "," + pos.coords.longitude;
+    $("locMsg").textContent = "✅ लोकेशन जुड़ गई";
+  }, fail, { enableHighAccuracy: true, timeout: 15000 });
+};
+
+$("home").onsubmit = e => {
   e.preventDefault();
-  const b = Object.fromEntries(new FormData(e.target));
-  if (CONFIG.supabaseUrl) {
-    $("msg").textContent = "भेज रहे हैं…";
-    try {
-      const r = await fetch(CONFIG.supabaseUrl + "/rest/v1/bookings", {
-        method: "POST",
-        headers: { apikey: CONFIG.supabaseKey, "Content-Type": "application/json", Prefer: "return=minimal" },
-        body: JSON.stringify(b)
-      });
-      if (!r.ok) throw new Error(r.status);
-      e.target.reset();
-      $("msg").textContent = "बुकिंग मिल गई। हम आपको फ़ोन करेंगे।";
-    } catch {
-      $("msg").textContent = "बुकिंग नहीं भेजी जा सकी। कृपया हमें फ़ोन करें।";
-    }
-  } else {
-    const text = `होम कलेक्शन बुकिंग\nनाम: ${b.name}\nमोबाइल: ${b.phone}\nटेस्ट: ${b.test}\nपता: ${b.address}\nतारीख़: ${b.visit_date}\nसमय: ${b.slot}`;
-    $("msg").textContent = "WhatsApp खुलने पर Send दबाएँ, तभी बुकिंग पहुँचेगी।";
-    location.href = "https://wa.me/" + CONFIG.phone + "?text=" + encodeURIComponent(text);
-  }
-});
+  if (!ready) return $("msg").textContent = "अभी लैब का WhatsApp नंबर नहीं जोड़ा गया है।";
+  const text = `होम कलेक्शन बुकिंग\nटेस्ट: ${test}\nनाम: ${$("n").value}\nWhatsApp: ${$("p").value}\nतारीख़: ${$("d").value}\nसमय: ${$("t").value}\nपता: ${$("a").value}` + (location_link ? `\nलोकेशन: ${location_link}` : "");
+  $("msg").textContent = "WhatsApp में Send दबाएँ, तभी बुकिंग पहुँचेगी।";
+  window.location.href = "https://wa.me/" + CONFIG.phone + "?text=" + encodeURIComponent(text);
+};
 </script>
 </body>
 </html>
